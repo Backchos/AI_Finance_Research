@@ -1,0 +1,38 @@
+# StockAI Analyzer Configuration File
+
+# 데이터 설정
+data:
+  start_date: "2024-01-01"
+  end_date: "2024-12-31"
+  sequence_length: 30
+
+# 모델 설정
+model:
+  type: "lstm"
+  sequence_length: 30
+  lstm_units: [64, 32]
+  dropout_rate: 0.2
+  batch_normalization: true
+  learning_rate: 0.001
+
+# 훈련 설정
+train:
+  epochs: 100
+  batch_size: 32
+  early_stopping_patience: 15
+  learning_rate: 0.001
+  class_imbalance_method: "class_weight"
+
+# 평가 설정
+evaluation:
+  metrics: ["accuracy", "precision", "recall", "f1_score", "roc_auc", "mae", "mape"]
+  threshold: 0.5
+
+# 로깅 설정
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  results_dir: "results"
+  models_dir: "models"
+
+
